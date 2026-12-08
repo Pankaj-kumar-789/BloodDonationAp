@@ -69,10 +69,23 @@ export async function POST(req: Request) {
       { message: "User created successfully", user: { id: user.id, email: user.email, role: user.role } },
       { status: 201 }
     );
-  } catch (error) {
+  } catch (error: unknown) {
     console.error("Registration error:", error);
+    const err = error as { code?: string; message?: string };
+    if (err?.code === "P2002") {
+      return NextResponse.json(
+        { message: "User already exists" },
+        { status: 409 }
+      );
+    }
+    if (err?.code === "P2022") {
+      return NextResponse.json(
+        { message: "Database schema is out of sync (missing column). Please run prisma db push." },
+        { status: 500 }
+      );
+    }
     return NextResponse.json(
-      { message: "Internal server error" },
+      { message: err?.message ? `Registration failed: ${err.message}` : "Internal server error" },
       { status: 500 }
     );
   }
