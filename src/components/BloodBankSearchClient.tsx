@@ -20,10 +20,18 @@ const itemVariants: Variants = {
   show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } }
 };
 
-export default function BloodBankSearchClient({ bloodBanks }: { bloodBanks: any[] }) {
-  const [bloodGroupFilter, setBloodGroupFilter] = useState("A_POS");
+export default function BloodBankSearchClient({
+  bloodBanks,
+  initialBloodGroup,
+  initialQuery,
+}: {
+  bloodBanks: any[];
+  initialBloodGroup?: string;
+  initialQuery?: string;
+}) {
+  const [bloodGroupFilter, setBloodGroupFilter] = useState(initialBloodGroup ? initialBloodGroup.replace("+", "_POS").replace("-", "_NEG") : "A_POS");
   const [donationTypeFilter, setDonationTypeFilter] = useState("BLOOD");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(initialQuery || "");
 
   const bgOptions = [
     { value: "A_POS", label: "A+" },

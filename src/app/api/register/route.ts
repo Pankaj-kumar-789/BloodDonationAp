@@ -1,14 +1,27 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/hash";
+import { BloodGroup } from "@prisma/client";
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { name, email, password, role } = body;
+    const { name, email, password, role, bloodGroup } = body;
 
     if (!name || !email || !password) {
       return NextResponse.json({ message: "Missing required fields" }, { status: 400 });
+    }
+
+    const userRole = role || "USER";
+    const needsPersonalBloodGroup = userRole === "USER" || userRole === "DONOR";
+
+    if (needsPersonalBloodGroup) {
+      if (!bloodGroup) {
+        return NextResponse.json({ message: "Please select a blood group" }, { status: 400 });
+      }
+      if (!Object.values(BloodGroup).includes(bloodGroup)) {
+        return NextResponse.json({ message: "Invalid blood group" }, { status: 400 });
+      }
     }
 
     // Check if user exists
@@ -28,13 +41,23 @@ export async function POST(req: Request) {
         name,
         email,
         password: hashedPassword,
-        role: role || "USER",
-        ...(role === "HOSPITAL" && {
+        role: userRole,
+        bloodGroup: needsPersonalBloodGroup ? bloodGroup : null,
+        ...(userRole === "DONOR" && {
+          donorProfile: {
+            create: {
+              bloodGroup,
+              city: "",
+              state: "",
+            }
+          }
+        }),
+        ...(userRole === "HOSPITAL" && {
           hospitalProfile: {
             create: { city: "", state: "" }
           }
         }),
-        ...(role === "BLOOD_BANK" && {
+        ...(userRole === "BLOOD_BANK" && {
           bloodBankProfile: {
             create: { city: "", state: "" }
           }

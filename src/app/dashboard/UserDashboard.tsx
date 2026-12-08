@@ -5,18 +5,28 @@ import { prisma } from "@/lib/prisma";
 import PageTransition from "@/components/PageTransition";
 
 export default async function UserDashboard({ session }: { session: any }) {
-  // 1. Fetch user's requests
-  const requests = await prisma.bloodRequest.findMany({
-    where: { creatorId: session.user.id },
-    orderBy: { createdAt: "desc" },
-  });
+  // 1. Fetch user's profile & requests
+  const [currentUser, requests] = await Promise.all([
+    prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { bloodGroup: true },
+    }),
+    prisma.bloodRequest.findMany({
+      where: { creatorId: session.user.id },
+      orderBy: { createdAt: "desc" },
+    }),
+  ]);
 
   const totalRequests = requests.length;
   const activeRequests = requests.filter(r => r.status === "PENDING").length;
   const fulfilledRequests = requests.filter(r => r.status === "COMPLETED" || r.status === "ACCEPTED").length;
   
-  // Last requested blood group
-  const lastRequestedBloodGroup = requests.length > 0 ? requests[0].bloodGroup.replace("_POS", "+").replace("_NEG", "-") : "-";
+  // User's blood group, falling back to last requested blood group
+  const displayBloodGroup = currentUser?.bloodGroup
+    ? currentUser.bloodGroup.replace("_POS", "+").replace("_NEG", "-")
+    : requests.length > 0
+      ? requests[0].bloodGroup.replace("_POS", "+").replace("_NEG", "-")
+      : "-";
 
   // 2. Fetch some mock "Donors Near You"
   // Since location based querying is complex without postgis, we'll fetch verified donors who are available
@@ -87,7 +97,7 @@ export default async function UserDashboard({ session }: { session: any }) {
           </div>
           <div>
             <p className="text-[12px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-0.5">Blood Group</p>
-            <h3 className="text-3xl font-black text-gray-900 dark:text-white leading-none">{lastRequestedBloodGroup}</h3>
+            <h3 className="text-3xl font-black text-gray-900 dark:text-white leading-none">{displayBloodGroup}</h3>
           </div>
         </div>
       </div>

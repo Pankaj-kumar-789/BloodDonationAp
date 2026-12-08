@@ -15,6 +15,7 @@ export default function RegisterPage() {
     email: "",
     password: "",
     role: "USER",
+    bloodGroup: "",
   });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -143,7 +144,11 @@ export default function RegisterPage() {
                 <select
                   className="w-full px-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C62121]/20 focus:border-[#C62121] transition-all font-medium appearance-none"
                   value={formData.role}
-                  onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                  onChange={(e) => setFormData({
+                    ...formData,
+                    role: e.target.value,
+                    bloodGroup: (e.target.value === "USER" || e.target.value === "DONOR") ? formData.bloodGroup : ""
+                  })}
                 >
                   <option value="USER" className="dark:bg-slate-900">User (Need Blood)</option>
                   <option value="DONOR" className="dark:bg-slate-900">Blood Donor</option>
@@ -151,6 +156,28 @@ export default function RegisterPage() {
                   <option value="BLOOD_BANK" className="dark:bg-slate-900">Blood Bank</option>
                 </select>
               </div>
+
+              {(formData.role === "USER" || formData.role === "DONOR") && (
+                <div>
+                  <label className="block text-sm font-bold text-gray-900 dark:text-white mb-2 transition-colors">Blood Group</label>
+                  <select
+                    required
+                    className="w-full px-4 py-3.5 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C62121]/20 focus:border-[#C62121] transition-all font-medium appearance-none"
+                    value={formData.bloodGroup}
+                    onChange={(e) => setFormData({ ...formData, bloodGroup: e.target.value })}
+                  >
+                    <option value="" disabled className="dark:bg-slate-900">Select Blood Group</option>
+                    <option value="A_POS" className="dark:bg-slate-900">A+</option>
+                    <option value="A_NEG" className="dark:bg-slate-900">A-</option>
+                    <option value="B_POS" className="dark:bg-slate-900">B+</option>
+                    <option value="B_NEG" className="dark:bg-slate-900">B-</option>
+                    <option value="O_POS" className="dark:bg-slate-900">O+</option>
+                    <option value="O_NEG" className="dark:bg-slate-900">O-</option>
+                    <option value="AB_POS" className="dark:bg-slate-900">AB+</option>
+                    <option value="AB_NEG" className="dark:bg-slate-900">AB-</option>
+                  </select>
+                </div>
+              )}
 
               <button
                 type="submit"

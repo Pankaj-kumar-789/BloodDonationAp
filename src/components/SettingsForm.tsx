@@ -96,6 +96,23 @@ export function SettingsForm({ user, profile }: { user: any, profile: any }) {
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 transition-colors">Phone Number</label>
             <input type="tel" name="phone" defaultValue={user.phone || ""} placeholder="e.g. +91 9876543210" className="w-full px-4 py-2.5 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-red/20 focus:border-primary-red transition-colors" />
           </div>
+
+          {user.role === "USER" && (
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 transition-colors">Blood Group</label>
+              <select name="bloodGroup" defaultValue={user.bloodGroup || ""} className="w-full px-4 py-2.5 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-red/20 focus:border-primary-red transition-colors">
+                <option value="" disabled>Select Blood Group</option>
+                <option value="A_POS">A+</option>
+                <option value="A_NEG">A-</option>
+                <option value="B_POS">B+</option>
+                <option value="B_NEG">B-</option>
+                <option value="O_POS">O+</option>
+                <option value="O_NEG">O-</option>
+                <option value="AB_POS">AB+</option>
+                <option value="AB_NEG">AB-</option>
+              </select>
+            </div>
+          )}
         </div>
 
         {/* Role Specific Info */}
@@ -111,7 +128,7 @@ export function SettingsForm({ user, profile }: { user: any, profile: any }) {
                 <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 transition-colors">Blood Group</label>
-                    <select name="bloodGroup" defaultValue={profile?.bloodGroup || "A_POS"} className="w-full px-4 py-2.5 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-red/20 focus:border-primary-red transition-colors">
+                    <select name="bloodGroup" defaultValue={profile?.bloodGroup || user?.bloodGroup || "A_POS"} className="w-full px-4 py-2.5 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-red/20 focus:border-primary-red transition-colors">
                       <option value="A_POS">A+</option>
                       <option value="A_NEG">A-</option>
                       <option value="B_POS">B+</option>

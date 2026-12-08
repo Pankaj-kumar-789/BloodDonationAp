@@ -5,16 +5,22 @@ import DonorSearchClient from "./DonorSearchClient";
 import BloodBankSearchClient from "./BloodBankSearchClient";
 import { User, Building2 } from "lucide-react";
 
-export default function SearchTabsClient({ 
-  initialDonors, 
-  unlockedDonorIds, 
-  bloodBanks 
-}: { 
-  initialDonors: any[], 
-  unlockedDonorIds: string[], 
-  bloodBanks: any[] 
+export default function SearchTabsClient({
+  initialDonors,
+  unlockedDonorIds,
+  bloodBanks,
+  initialTab = "donors",
+  initialBloodGroup,
+  initialQuery,
+}: {
+  initialDonors: any[];
+  unlockedDonorIds: string[];
+  bloodBanks: any[];
+  initialTab?: "donors" | "banks";
+  initialBloodGroup?: string;
+  initialQuery?: string;
 }) {
-  const [activeTab, setActiveTab] = useState<"donors" | "banks">("donors");
+  const [activeTab, setActiveTab] = useState<"donors" | "banks">(initialTab);
 
   return (
     <div className="flex flex-col flex-1 h-full bg-gray-50/50 dark:bg-slate-900 transition-colors">
@@ -24,8 +30,8 @@ export default function SearchTabsClient({
           <button
             onClick={() => setActiveTab("donors")}
             className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-bold transition-all ${
-              activeTab === "donors" 
-                ? "bg-white dark:bg-slate-700 text-primary-red dark:text-red-400 shadow-sm" 
+              activeTab === "donors"
+                ? "bg-white dark:bg-slate-700 text-primary-red dark:text-red-400 shadow-sm"
                 : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200/50 dark:hover:bg-slate-700/50"
             }`}
           >
@@ -34,8 +40,8 @@ export default function SearchTabsClient({
           <button
             onClick={() => setActiveTab("banks")}
             className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-bold transition-all ${
-              activeTab === "banks" 
-                ? "bg-white dark:bg-slate-700 text-primary-red dark:text-red-400 shadow-sm" 
+              activeTab === "banks"
+                ? "bg-white dark:bg-slate-700 text-primary-red dark:text-red-400 shadow-sm"
                 : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200/50 dark:hover:bg-slate-700/50"
             }`}
           >
@@ -47,9 +53,18 @@ export default function SearchTabsClient({
       {/* Tab Content */}
       <div className="flex-1 overflow-hidden">
         {activeTab === "donors" ? (
-          <DonorSearchClient initialDonors={initialDonors} unlockedDonorIds={unlockedDonorIds} />
+          <DonorSearchClient
+            initialDonors={initialDonors}
+            unlockedDonorIds={unlockedDonorIds}
+            initialBloodGroup={initialBloodGroup}
+            initialQuery={initialQuery}
+          />
         ) : (
-          <BloodBankSearchClient bloodBanks={bloodBanks} />
+          <BloodBankSearchClient
+            bloodBanks={bloodBanks}
+            initialBloodGroup={initialBloodGroup}
+            initialQuery={initialQuery}
+          />
         )}
       </div>
     </div>

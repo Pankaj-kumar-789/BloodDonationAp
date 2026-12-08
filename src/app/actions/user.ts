@@ -15,6 +15,7 @@ export async function updateProfileAction(formData: FormData) {
 
     const name = formData.get("name") as string;
     const phone = formData.get("phone") as string;
+    const bloodGroupInput = formData.get("bloodGroup") as BloodGroup | null;
     const image = formData.get("image") as File | null;
     
     let imageUrl = undefined;
@@ -33,6 +34,7 @@ export async function updateProfileAction(formData: FormData) {
       data: {
         ...(name && { name }),
         ...(phone && { phone }),
+        ...(bloodGroupInput && Object.values(BloodGroup).includes(bloodGroupInput) && { bloodGroup: bloodGroupInput }),
         ...(imageUrl && { image: imageUrl }),
       }
     });

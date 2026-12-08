@@ -22,16 +22,26 @@ const itemVariants: Variants = {
   show: { opacity: 1, x: 0, transition: { type: "spring", stiffness: 300, damping: 24 } }
 };
 
-export default function DonorSearchClient({ initialDonors, unlockedDonorIds = [] }: { initialDonors: any[], unlockedDonorIds?: string[] }) {
+export default function DonorSearchClient({
+  initialDonors,
+  unlockedDonorIds = [],
+  initialBloodGroup,
+  initialQuery,
+}: {
+  initialDonors: any[];
+  unlockedDonorIds?: string[];
+  initialBloodGroup?: string;
+  initialQuery?: string;
+}) {
   const [selectedDonorId, setSelectedDonorId] = useState<string | null>(null);
   const [isUnlocking, setIsUnlocking] = useState<Record<string, boolean>>({});
   const [error, setError] = useState("");
   
   // Filter states
-  const [bloodGroupFilter, setBloodGroupFilter] = useState("Blood Group");
+  const [bloodGroupFilter, setBloodGroupFilter] = useState(initialBloodGroup || "Blood Group");
   const [donationTypeFilter, setDonationTypeFilter] = useState("Donation Type");
   const [distanceFilter, setDistanceFilter] = useState("Distance");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(initialQuery || "");
   
   const router = useRouter();
 

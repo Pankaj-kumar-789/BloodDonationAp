@@ -2,8 +2,15 @@ import { prisma } from "@/lib/prisma";
 import SearchTabsClient from "@/components/SearchTabsClient";
 import { auth } from "@/auth";
 
-export default async function SearchPage() {
-  const session = await auth();
+export default async function SearchPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string; bloodGroup?: string; q?: string }>;
+}) {
+  const [{ tab, bloodGroup, q }, session] = await Promise.all([
+    searchParams,
+    auth(),
+  ]);
   const userId = session?.user?.id;
 
   // Fetch real donors from the database
@@ -42,7 +49,10 @@ export default async function SearchPage() {
     <SearchTabsClient 
       initialDonors={donors} 
       unlockedDonorIds={unlockedDonorIds} 
-      bloodBanks={bloodBanks} 
+      bloodBanks={bloodBanks}
+      initialTab={tab === "banks" ? "banks" : "donors"}
+      initialBloodGroup={bloodGroup}
+      initialQuery={q}
     />
   );
 }

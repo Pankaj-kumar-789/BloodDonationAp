@@ -45,12 +45,36 @@ export default function Navbar({ session, unreadCount = 0 }: { session: any, unr
 
           {/* Desktop Menu - Only visible if Sidebar is NOT visible */}
           {!isSidebarVisible && (
-            <div className="hidden md:flex md:items-center md:space-x-8">
-              <Link href="/" className="text-primary-red font-bold">
+            <div className="hidden md:flex md:items-center md:space-x-5 lg:space-x-7 whitespace-nowrap">
+              <Link
+                href="/"
+                className={`font-semibold transition-colors ${
+                  pathname === "/" ? "text-primary-red font-bold" : "text-gray-600 dark:text-gray-300 hover:text-primary-red"
+                }`}
+              >
                 Home
               </Link>
 
-              <Link href="/about" className="text-gray-600 dark:text-gray-300 hover:text-primary-red dark:hover:text-primary-red font-medium transition-colors">
+              <Link
+                href={session ? "/search" : "/register"}
+                className="font-semibold transition-colors text-gray-600 dark:text-gray-300 hover:text-primary-red"
+              >
+                Find Donors
+              </Link>
+
+              <Link
+                href="/emergency"
+                className="font-semibold transition-colors text-gray-600 dark:text-gray-300 hover:text-primary-red"
+              >
+                Emergency
+              </Link>
+
+              <Link
+                href="/about"
+                className={`font-semibold transition-colors ${
+                  pathname === "/about" ? "text-primary-red font-bold" : "text-gray-600 dark:text-gray-300 hover:text-primary-red"
+                }`}
+              >
                 About Us
               </Link>
 
@@ -129,7 +153,7 @@ export default function Navbar({ session, unreadCount = 0 }: { session: any, unr
               <Link href="/about" onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:text-[#C62121] hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors">
                 About Us
               </Link>
-              <Link href="/search" onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:text-[#C62121] hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors">
+              <Link href={session ? "/search" : "/register"} onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:text-[#C62121] hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors">
                 Find Donors
               </Link>
               <Link href="/emergency" onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:text-[#C62121] hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors">
